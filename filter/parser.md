@@ -274,7 +274,7 @@ Whether an invalid record is also passed to the next filter or output depends on
 | the format is not matched | record is discarded | original record is passed through, unparsed |
 | an unexpected error | record is discarded | record is discarded |
 
-"The format is not matched" means that the parser returns no record, as the `json` and `regexp` parsers do for a value they cannot parse. "An unexpected error" means that the parser raises an error, for example when the time field does not match `time_format`, or on an invalid byte sequence while [`replace_invalid_sequence`](#replaceinvalidsequence) is `false`. In this case, the record is discarded even with `reserve_data true`.
+"Key does not exist" also covers a `key_name` field whose value is `null`. "The format is not matched" means that the parser returns no record, as the `json` and `regexp` parsers do for a value they cannot parse. "An unexpected error" means that the parser raises an error. For example, the `json` and `regexp` parsers raise an error when the time field cannot be parsed with `time_format`. The `regexp` parser also raises an error on an invalid byte sequence while [`replace_invalid_sequence`](#replaceinvalidsequence) is `false`. A record whose parsing raises an error is discarded even with `reserve_data true`.
 
 `emit_invalid_record_to_error` does not change this. Since it is `true` by default, a record passed through with `reserve_data true` is also emitted to the `@ERROR` label, so the same record goes to both. If you only want to pass such records through, set `emit_invalid_record_to_error false`:
 
@@ -297,7 +297,9 @@ With above configuration, here is the result for a value which is not JSON:
 # output data: {"key":"value","log":"not json"}
 ```
 
-If [`hash_value_field`](#hashvaluefield) is set, an empty hash is stored in that field of a record passed through.
+With above configuration, a record whose parsing raises an error is discarded without an error event or a log.
+
+If [`hash_value_field`](#hashvaluefield) is set, an empty hash is stored in that field of a record passed through. The record emitted to the `@ERROR` label does not get the empty hash.
 
 ## FAQ
 
