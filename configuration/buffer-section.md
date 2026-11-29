@@ -414,7 +414,7 @@ Following are the configuration parameters for buffer plugin and its chunks:
 * `total_limit_size` \[size\]
   * Default: 512MB \(memory\) / 64GB \(file\)
   * The size limitation of this buffer plugin instance
-  * The limit applies to the staged and queued chunks together. Once their total size reaches this threshold, the buffer does not accept new events, and what happens to them depends on `overflow_action`
+  * The limit applies to all chunks in the buffer together: staged chunks, queued chunks, and chunks being flushed. Once their total size reaches this threshold, the buffer does not accept new events, and what happens to them depends on `overflow_action`. The size is checked before each write to the buffer, so one write can take the total beyond this threshold.
 * `queue_limit_length` \[integer\]
   * Default: `nil`
   * The queue length limitation of this buffer plugin instance
@@ -523,23 +523,21 @@ Following are the flushing parameters for chunks to optimize performance \(laten
     operation has failed
 * `overflow_action` \[enum: `throw_exception`/`block`/`drop_oldest_chunk`\]
   * Default: `throw_exception`
-  * How does output plugin behave when the total size of the staged and queued chunks reaches `total_limit_size`?
-    * `throw_exception`: raises `BufferOverflowError` to the input plugin that emitted the events, and the events are not written to the buffer.
+  * How does output plugin behave when the total size of all chunks in the buffer reaches `total_limit_size`?
+    * `throw_exception`: raises `BufferOverflowError`, and the events are not written to the buffer.
 
-      Whether they are lost depends on the input plugin. See [Output Plugins - overflow\_action](../output/README.md#overflowaction).
+      If `<label @ERROR>` is configured, the events are routed to that label. Otherwise, the error reaches the input plugin that emitted the events, and whether they are lost depends on the input plugin. See [Output Plugins - overflow\_action](../output/README.md#overflowaction).
     * `block`: wait until buffer can store more data.
 
-      After buffer is ready for storing more data, writing buffer is retried, so the events are not lost. If Fluentd is shut down while waiting, it stops waiting and raises `BufferOverflowError`.
+      After buffer is ready for storing more data, writing buffer is retried, so the events are not rejected because of `total_limit_size`. If Fluentd is shut down while the buffer is still full, it stops waiting and raises `BufferOverflowError`.
 
       Because of such behavior, `block` is suitable for processing batch execution,
 
       so do not use for improving processing throughput or performance.
 
-    * `drop_oldest_chunk`: drops/purges the oldest chunk in the queue to accept newly
+    * `drop_oldest_chunk`: drops/purges the oldest chunk in the queue to accept the new events.
 
-      incoming chunk
-
-      Staged chunks and chunks being flushed are not dropped. If there is no chunk in the queue, or dropping the oldest one does not free enough space, the events are rejected in the same way as `throw_exception`.
+      Staged chunks and chunks being flushed are not dropped. After trying to drop a chunk, the output checks the limit again. If the total size is still at or above `total_limit_size`, for example because the queue was empty, the events are rejected in the same way as `throw_exception`. Otherwise, the write is retried. If the events are rejected, a dropped chunk is not put back in the queue.
 
 ### Retries Parameters
 
