@@ -32,6 +32,29 @@
 /v1.0/articles/install-from-source /installation/install-from-source.html 301
 /v1.0/articles/post-installation-guide /installation/post-installation-guide.html 301
 
+# GitBook built these URLs from the SUMMARY.md hierarchy
+/installation/obsolete-installation /installation/ 301
+/installation/obsolete-installation/fluent-package-v5-eol-installation /installation/ 301
+/installation/obsolete-installation/fluent-package-v5-eol-installation/install-by-deb-fluent-package-v5 /installation/install-fluent-package/install-by-deb-fluent-package-v5.html 301
+/installation/obsolete-installation/fluent-package-v5-eol-installation/install-by-msi-fluent-package-v5 /installation/install-fluent-package/install-by-msi-fluent-package-v5.html 301
+/installation/obsolete-installation/fluent-package-v5-eol-installation/install-by-rpm-fluent-package-v5 /installation/install-fluent-package/install-by-rpm-fluent-package-v5.html 301
+/installation/obsolete-installation/treasure-agent-v4-eol-installation /installation/ 301
+/installation/obsolete-installation/treasure-agent-v4-eol-installation/install-by-deb-td-agent-v4 /installation/install-by-deb-td-agent-v4.html 301
+/installation/obsolete-installation/treasure-agent-v4-eol-installation/install-by-dmg-td-agent-v4 /installation/install-by-dmg-td-agent-v4.html 301
+/installation/obsolete-installation/treasure-agent-v4-eol-installation/install-by-msi-td-agent-v4 /installation/install-by-msi-td-agent-v4.html 301
+/installation/obsolete-installation/treasure-agent-v4-eol-installation/install-by-rpm-td-agent-v4 /installation/install-by-rpm-td-agent-v4.html 301
+/installation/obsolete-installation/treasure-agent-v3-eol-installation /installation/ 301
+/installation/obsolete-installation/treasure-agent-v3-eol-installation/install-by-deb-td-agent-v3 /installation/install-by-deb-td-agent-v3.html 301
+/installation/obsolete-installation/treasure-agent-v3-eol-installation/install-by-dmg-td-agent-v3 /installation/install-by-dmg-td-agent-v3.html 301
+/installation/obsolete-installation/treasure-agent-v3-eol-installation/install-by-msi-td-agent-v3 /installation/install-by-msi-td-agent-v3.html 301
+/installation/obsolete-installation/treasure-agent-v3-eol-installation/install-by-rpm-td-agent-v3 /installation/install-by-rpm-td-agent-v3.html 301
+
+# GitBook kept serving these pages at their paths before the move to install-fluent-package/
+/installation/install-by-deb-fluent-package /installation/install-fluent-package/install-by-deb-fluent-package.html 301
+/installation/install-by-dmg-fluent-package /installation/install-fluent-package/install-by-dmg-fluent-package.html 301
+/installation/install-by-msi-fluent-package /installation/install-fluent-package/install-by-msi-fluent-package.html 301
+/installation/install-by-rpm-fluent-package /installation/install-fluent-package/install-by-rpm-fluent-package.html 301
+
 # Configuration
 /v1.0/articles/buffer-section /configuration/buffer-section.html 301
 /v1.0/articles/config-file /configuration/config-file.html 301
@@ -210,3 +233,6 @@
 /v1.0/categories/plugin-apis / 301
 /v1.0/categories/plugin-development / 301
 /v1.0/categories/stream-processing / 301
+
+# GitBook served the 0.12 docs under /v/0.12/
+/v/0.12/* /0.12/:splat 301
