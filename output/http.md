@@ -69,6 +69,8 @@ See [Buffer Section Configurations](../configuration/buffer-section.md) for more
 
 Since v1.19.3, if a placeholder is used in the host part of the endpoint, [`allowed_hosts`](#allowedhosts) must also be set. A placeholder used only in the path or the query string is not affected.
 
+The user information in the endpoint, such as `user:pass` in `https://user:pass@example.com/api`, is not used for authentication. Remove it from the endpoint, and use the [`<auth>`](#auth-section) section instead. Some logs, such as the configuration dump at startup, show the endpoint as is.
+
 ### `allowed_hosts`
 
 | type | default | version |
