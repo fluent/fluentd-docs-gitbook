@@ -188,6 +188,44 @@ read_from_head true
 follow_inodes true  # Without this parameter, file rotation causes log duplication.
 ```
 
+### `follow_symlinks`
+
+| type | default | version |
+| :--- | :--- | :--- |
+| bool | true | 1.19.5, 1.21.0 |
+
+This parameter is available since v1.21.0, and since v1.19.5 in v1.19.
+
+Whether `in_tail` follows symbolic links in `path`. By default, `in_tail` follows them and reads the files that they point to.
+
+When this is `false`, `in_tail` does not read these files:
+
+* A file that is a symbolic link. This also applies to a path without a wildcard.
+* A file in a directory that is a symbolic link, when a wildcard or a time format of `path` matches the directory.
+
+```text
+<source>
+  @type tail
+  path /var/log/app/*/*.log
+  pos_file /var/log/fluent/app.pos
+  tag app
+  follow_symlinks false
+  <parse>
+    @type none
+  </parse>
+</source>
+```
+
+A symbolic link is still followed at the leading directories of `path`, before the first wildcard or time format. In the example above, `/var/log` and `/var/log/app` can be symbolic links, but a directory that `*` matches is not followed. A directory after the first wildcard is checked even when its name is written as it is, like `current` in `/var/log/app/*/current/*.log`.
+
+If the leading directories of more than one path contain a file, the path with the fewest leading directories decides. For example, with `path /var/log/app/*/*.log,/var/log/app/current/app.log`, a symbolic link at `current` is not followed, because the leading directories of the first path end at `/var/log/app`. A path without a wildcard or a time format counts only for the file that it names. So with `path /var/log/app/current/app.log,/var/log/other.log`, a symbolic link at `current` is followed.
+
+`in_tail` checks this when it lists the files and again when it opens a file. It logs a warning for a file that it does not read for this reason.
+
+A hard link is not a symbolic link, so it is read as before.
+
+Keep the default for `/var/log/containers/*.log` of Kubernetes, because the files there are symbolic links.
+
 ### `refresh_interval`
 
 | type | default | version |
