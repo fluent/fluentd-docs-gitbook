@@ -170,6 +170,7 @@
   * [Email Alerting like Splunk](how-to-guides/splunk-like-grep-and-alert-email.md)
   * [How to Parse Syslog Messages](how-to-guides/parse-syslog.md)
   * [Cloud Data Logging with Raspberry Pi](how-to-guides/raspberrypi-cloud-data-logger.md)
+  * [Analyze Error Logs with an LLM](how-to-guides/analyze-error-logs-with-llm.md)
 * [Language Bindings](language-bindings/README.md)
   * [Java](language-bindings/java.md)
   * [Ruby](language-bindings/ruby.md)
