@@ -14,6 +14,10 @@ By default, HTTP RPC is not enabled. To use this feature, set the `rpc_endpoint`
 </system>
 ```
 
+{% hint style='danger' %}
+HTTP RPC does not provide an authentication mechanism. Anyone who can reach the endpoint can stop the workers, flush the buffers and reload the configuration. Restrict access to the RPC port to trusted networks and clients. If remote access is not required, use `127.0.0.1` as in the example above.
+{% endhint %}
+
 Now, you can manage your Fluentd instance using an HTTP client:
 
 ```text
