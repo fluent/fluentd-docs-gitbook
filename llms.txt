@@ -227,6 +227,7 @@ Documentation for the end-of-life v0.12 series is at https://docs.fluentd.org/0.
 - [Email Alerting like Splunk](https://docs.fluentd.org/how-to-guides/splunk-like-grep-and-alert-email.md): How to send an alert email when a 5xx status code appears in an Apache access log.
 - [How to Parse Syslog Messages](https://docs.fluentd.org/how-to-guides/parse-syslog.md): Syslog is a popular protocol that virtually runs on every server.
 - [Cloud Data Logging with Raspberry Pi](https://docs.fluentd.org/how-to-guides/raspberrypi-cloud-data-logger.md): Raspberry Pi is a credit-card-sized single-board computer.
+- [Analyze Error Logs with an LLM](https://docs.fluentd.org/how-to-guides/analyze-error-logs-with-llm.md): This article explains how to send error log records to an OpenAI-compatible Chat Completions API and attach the model's explanation and suggested fix to each record.
 
 ## Language Bindings
 
