@@ -224,9 +224,7 @@ The leading directories are those of the path that finds the file. If more than 
 
 `in_tail` checks this when it lists the files, and again when it watches or opens a file. It logs a warning for a file that it does not read for this reason.
 
-A hard link is not a symbolic link, so it is read as before.
-
-Keep the default for `/var/log/containers/*.log` of Kubernetes, because the files there are symbolic links.
+Set this to `false` when other users or services can create files or directories in the directories of `path`, so that `in_tail` reads only the files in those directories. Keep the default for `/var/log/containers/*.log` of Kubernetes, because the files there are symbolic links.
 
 ### `refresh_interval`
 
