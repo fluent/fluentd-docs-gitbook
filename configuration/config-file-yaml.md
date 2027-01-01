@@ -383,7 +383,11 @@ Note that, in the middle of element case of `!include` YAML tag usage, users mus
 
 ### Note on Match Order
 
-Fluentd tries to match tags in the order that they appear in the config file. So, if you have the following configuration:
+Fluentd tries to match tags in the order that they appear in the config file.
+
+Note that sections inside `worker` elements are placed after all sections outside them, regardless of where the `worker` elements are written in the configuration file. See [Sections inside and outside `<worker>` directives](../deployment/multi-process-workers.md#sections-inside-and-outside-worker-directives) for more information.
+
+For example, if you have the following configuration without any `worker` elements:
 
 ```yaml
 config:
