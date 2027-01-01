@@ -288,7 +288,7 @@ Here is the response:
 }
 ```
 
-`steps` field in `retry` shows the number of flush failures, so next is the third try. `retry_count` is the total number of flush failures. This value is cleared when `fluentd` restarts, not when retry succeeds.
+`steps` field in `retry` shows the number of failed retries. It does not count the first flush failure, so the next retry in this example is the fourth one. `retry_count` is the total number of flush failures. This value is cleared when `fluentd` restarts, not when retry succeeds.
 
 ## Tips and Tricks
 
