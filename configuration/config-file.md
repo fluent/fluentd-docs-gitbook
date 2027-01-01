@@ -459,7 +459,7 @@ Fluentd tries to match tags in the order that they appear in the config file.
 
 Note that sections inside `<worker>` directives are placed after all sections outside them, regardless of where the `<worker>` directives are written in the configuration file. See [Sections inside and outside `<worker>` directives](../deployment/multi-process-workers.md#sections-inside-and-outside-worker-directives) for more information.
 
-So, if you have the following configuration:
+For example, if you have the following configuration without any `<worker>` directives:
 
 ```text
 # ** matches all tags. Bad :(
