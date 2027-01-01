@@ -218,6 +218,7 @@ Here is how the output looks like in JSON for the `/api/plugins.json` endpoint:
       "slow_flush_count": 0,
       "flush_time_count": 0,
       "drop_oldest_chunk_count": 0,
+      "drop_retry_limit_chunk_count": 0,
       "buffer_stage_length": 0,
       "buffer_stage_byte_size": 0,
       "buffer_queue_byte_size": 0,
@@ -276,6 +277,7 @@ Here is the response:
   "slow_flush_count": 0,
   "flush_time_count": 0,
   "drop_oldest_chunk_count": 0,
+  "drop_retry_limit_chunk_count": 0,
   "buffer_stage_length": 0,
   "buffer_stage_byte_size": 0,
   "buffer_queue_byte_size": 117,
@@ -289,6 +291,8 @@ Here is the response:
 ```
 
 `steps` field in `retry` shows the number of flush failures, so next is the third try. `retry_count` is the total number of flush failures. This value is cleared when `fluentd` restarts, not when retry succeeds.
+
+Since v1.21.0, `drop_retry_limit_chunk_count` counts chunks cleared from the buffer queue when the retry limit is reached, including evacuated chunks.
 
 ## Tips and Tricks
 
