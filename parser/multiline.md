@@ -37,9 +37,11 @@ Specifies the regexp patterns. For readability, you can separate the regexp patt
 
 | type | default | version |
 | :--- | :--- | :--- |
-| string | nil | 1.9.3 |
+| bool | nil | 1.9.3 |
 
-If set, the lines which do not match the patterns are emitted as a record with the `unmatched_line` field instead of being discarded.
+If `true`, the lines which do not match the patterns are emitted as a record with the `unmatched_line` field instead of being discarded.
+
+Before v1.21.0, setting this parameter to `false` did not disable it. To disable it in those versions, remove this parameter.
 
 With `in_tail`, this parameter is overwritten by the value of [`emit_unmatched_lines`](../input/tail.md#emitunmatchedlines). Set `emit_unmatched_lines` on `in_tail` instead of setting this parameter in the `<parse>` section.
 
