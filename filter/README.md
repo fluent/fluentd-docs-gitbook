@@ -53,6 +53,8 @@ Like the `<match>` directive for output plugins, `<filter>` matches against a ta
 
 Only the events whose `message` field contains `cool` get the new field `hostname` with the machine's hostname as its value.
 
+Note that sections inside `<worker>` directives are placed after all sections outside them, regardless of where the `<worker>` directives are written in the configuration file. So, a `<filter>` inside a `<worker>` directive is applied after the `<filter>` sections outside it. See [Sections inside and outside `<worker>` directives](../deployment/multi-process-workers.md#sections-inside-and-outside-worker-directives) for more information.
+
 Users can create their own custom plugins with a bit of Ruby. See [this section](../plugin-development/api-plugin-filter.md) for more information.
 
 ## Filter Chain Optimization
